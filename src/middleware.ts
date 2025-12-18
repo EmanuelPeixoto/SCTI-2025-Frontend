@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { rateLimit } from "./middlewares/rate-limit";
+//import { rateLimit } from "./middlewares/rate-limit";
 import { auth } from "./middlewares/auth";
 import { meta } from "./middlewares/meta";
 import { logs } from "./middlewares/logs";
@@ -29,4 +29,5 @@ export const config = {
     "/((?!api/log-ingest|api/rate-limit|_next/static|_next/image|favicon.ico).*)",
 };
 
-export default chain([rateLimit, auth, meta, logs]);
+//export default chain([rateLimit, auth, meta, logs]);
+export default chain([auth, meta, logs]);

@@ -32,7 +32,8 @@ export const FormInputRenderMap = {
     <Input
       type="number"
       min={0}
-      value={isNaN(field.value) ? "" : field.value}
+      // Converte para Number antes de checar, ou verifica se é undefined explicitamente
+      value={field.value === undefined || isNaN(Number(field.value)) ? "" : field.value}
       onChange={(e) => !disabled && field.onChange(e.target.valueAsNumber)}
       placeholder={placeholder}
       disabled={disabled}
@@ -97,6 +98,10 @@ export const FormInputRenderMap = {
     />
   ),
   password: ({ field, disabled, placeholder }) => (
-    <PasswordInput field={field} placeholder={placeholder} disabled={disabled} />
+  <PasswordInput
+    field={{ ...field, value: field.value ?? "" }}
+    placeholder={placeholder}
+    disabled={disabled}
+  />
   )
 } satisfies Record<FieldType, Renderer>;
